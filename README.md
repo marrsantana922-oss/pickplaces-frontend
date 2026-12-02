@@ -1,23 +1,26 @@
 # PickPlaces - Frontend
 
-React (Vite) app. Pick a user, choose places you want to visit and see the available places sorted by distance
-to your location. The data comes from the backend API.
+App en React (Vite) donde cada usuario elige los lugares que quiere visitar. Los lugares disponibles se ordenan según la cercanía a tu ubicación.
 
-## Run locally
+## Qué hay en `src/`
 
-1. Start the backend (http://localhost:3000)
+- `App.jsx`: guarda el usuario elegido y sus lugares, y pide al backend los cambios al agregar o sacar un lugar.
+- `http.js`: todas las llamadas (`fetch`) al backend. La dirección sale de la variable `VITE_API_URL`; si no existe, usa `http://localhost:3000`.
+- `loc.js`: calcula la distancia entre dos puntos y ordena los lugares.
+- `components/Users.jsx`: lista de usuarios, crear un usuario nuevo y borrar el elegido.
+- `components/AvailablePlaces.jsx`: trae los lugares disponibles y los ordena por cercanía.
+- `components/Places.jsx`: muestra una lista de lugares con su foto.
+- `components/DeleteConfirmation.jsx`: cartel de confirmación al sacar un lugar (se confirma solo a los 3 segundos).
+- `components/Modal.jsx`, `Error.jsx` y `ProgressBar.jsx`: ventana emergente, mensaje de error y barra de progreso.
+
+## Cómo correrlo
+
+1. Levantar el backend en http://localhost:3000.
 2. `npm install`
 3. `npm run dev`
 
-The backend URL is read from `VITE_API_URL` (see `.env.example`). If it is not set, `http://localhost:3000` is used.
+Para probar otra ubicación, simularla en las herramientas del navegador y recargar la página.
 
-To test another location, simulate it in the browser dev tools and reload the page.
+## Despliegue
 
-## Deploy on Vercel
-
-1. Upload this project to a GitHub repo.
-2. In Vercel: Add New > Project > import the repo (Vite is detected automatically).
-3. Before deploying, add the environment variable `VITE_API_URL` = the Render backend URL (`https://...onrender.com`, no `/` at the end).
-4. Deploy.
-
-If the backend URL changes, update the variable and redeploy: Vite reads it when the app is built.
+Está desplegado en Vercel. Antes de desplegar hay que cargar la variable de entorno `VITE_API_URL` con la dirección del backend en Render (con `https://` y sin `/` al final). Si esa dirección cambia, hay que volver a desplegar el front, porque Vite la toma al construir la app.
